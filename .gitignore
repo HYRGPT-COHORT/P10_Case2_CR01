@@ -1,0 +1,33 @@
+# Sts Project Files
+
+.classpath
+
+.project
+
+.settings/
+
+.sts4-cache/
+
+.springBeans
+
+.recommenders/
+
+.apt_generated/
+
+.factorypath
+
+*.launch
+
+# Build Artifacts
+
+target/
+
+build/
+
+bin/
+
+*.class
+
+
+.metadata
+ 

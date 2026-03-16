@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: its-api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: user-service
+              uri: lb://its-user-service
+              predicates:
+                - Path=/api/users/**
+
+            - id: project-service
+              uri: lb://its-project-service
+              predicates:
+                - Path=/api/projects/**
+
+            - id: issue-service
+              uri: lb://its-issue-service
+              predicates:
+                - Path=/api/issues/**
+
+server:
+  port: 8080
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+# ACTUATOR CONFIGURATION - THIS IS THE KEY PART
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,mappings
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    '[org.springframework.cloud.gateway]': DEBUG
+    '[org.springframework.cloud.netflix.eureka]': DEBUG
+    '[org.springframework.boot.actuate]': DEBUG
